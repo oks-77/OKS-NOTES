@@ -15,7 +15,7 @@ A lightweight, fast, and clean open-source web-based notes application built to 
 
 ## 🚀 Getting Started
 ```bash
-git clone https://github.com/oks-77/OKS-NOTES.git
+git clone [https://github.com/oks-77/OKS-NOTES.git](https://github.com/oks-77/OKS-NOTES.git)
 cd OKS-NOTES
 ```
 
@@ -30,7 +30,7 @@ cd OKS-NOTES
 Contributions, issues, and feature requests are welcome!
 
 ## 📬 Connect
-[![Instagram](https://img.shields.io/badge/Instagram-@oks77x-E4405F?style=flat&logo=instagram&logoColor=white)]([https://www.instagram.com/oks77x/](https://www.instagram.com/oks77x/))
+[![Instagram](https://img.shields.io/badge/Instagram-@oks77x-E4405F?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/oks77x/)
 
 ## 📄 License
 This project is licensed under the [MIT License](LICENSE).
