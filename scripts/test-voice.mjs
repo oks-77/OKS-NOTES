@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import fs from 'node:fs';
+const M=createRequire(import.meta.url)('../src/voice-model.js');
+const now=new Date(2026,11,21,12), parse=s=>M.parse(s,now);
+assert.deepEqual(parse('زيد ليا مهمة نهار 25/12/2026 مع 14:30 المراجعة'),{kind:'task',title:'المراجعة',date:'2026-12-25',time:'14:30',invalidDate:false});
+assert.equal(parse('زيد مهمة غدا مع 9 صباحا نراجع الكهرباء').date,'2026-12-22');
+assert.equal(parse('كيفاش الجو اليوم').city,'');
+assert.equal(parse('كيفاش الجو فمراكش').city,'Marrakech');
+assert.equal(parse('كيفاش الجو ف كازا غدا').city,'Casablanca');
+assert.equal(parse('weather in Marrakech tomorrow').date,'2026-12-22');
+assert.equal(parse('شنو عندي اليوم').kind,'agenda');
+assert.equal(parse('What tasks do I have today?').kind,'agenda');
+assert.equal(parse('Add task to review electricity on Friday').title,'review electricity');
+assert.equal(parse('Ajoute une tâche vendredi réviser les circuits').date,'2026-12-25');
+assert.equal(parse('Focus 10 hours').seconds,36000);
+assert.equal(parse('كتب ملاحظة تجربة').kind,'note');
+assert.equal(parse('زيد مهمة نهار 31/02/2027 مراجعة').invalidDate,true);
+const lang=fs.readFileSync('src/i18n.js','utf8');
+for(const label of ['My workspace','OKS Voice','Goals','Habits','Templates','Study','Scan','Private notes','Shared','History','Focus','Confirm task'])assert.ok(lang.includes(label+'|'),label);
+console.log('PASS: Arabic/Darija, French, English, dates, time, weather city, focus duration and translation coverage.');
+
+assert.deepEqual(M.locationQuery(parse('السلام عليكم بغيتي توريني احوال الطقس في مدينه اسفي في المغرب').city),{city:'Safi',countryCode:'MA'});
+assert.deepEqual(M.locationQuery(parse('weather in Chamonix, France').city),{city:'chamonix',countryCode:'FR'});
+assert.deepEqual(M.locationQuery(parse('الطقس في ماسوله في ايران').city),{city:'ماسوله',countryCode:'IR'});
+assert.deepEqual(M.locationQuery(parse('weather in Springfield in United States').city),{city:'springfield',countryCode:'US'});
+console.log('PASS: international city/country parsing including Iran/France/US/Morocco; no fixed-city weather route.');

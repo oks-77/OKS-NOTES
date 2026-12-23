@@ -1,0 +1,82 @@
+71 files | uncompressed sizes in bytes | V18 15bb93ae52697052fd9e1dc49abd50226b5de39f
+OKS-NOTES/
+├── .env.example  157 B
+├── .gitignore  165 B
+├── .openai/
+│   └── hosting.json  95 B
+├── FILE-TREE.txt  3402 B
+├── LICENSE  1071 B
+├── README.md  1868 B
+├── SELF-HOSTING.md  6632 B
+├── data-export/
+│   ├── README.md  619 B
+│   └── live.json  2734 B
+├── deploy/
+│   ├── access.mjs  2474 B
+│   └── build.mjs  709 B
+├── drizzle/
+│   ├── 0000_tasks.sql  430 B
+│   ├── 0001_profiles.sql  203 B
+│   ├── 0002_theme.sql  70 B
+│   ├── 0003_organizer.sql  890 B
+│   ├── 0004_productivity.sql  804 B
+│   ├── 0005_studio.sql  431 B
+│   └── 0006_voice_limits.sql  117 B
+├── originals/
+│   ├── .gitignore  38 B
+│   └── README.md  1558 B
+├── package.json  133 B
+├── scripts/
+│   ├── build.mjs  1876 B
+│   ├── dev.mjs  6183 B
+│   ├── test-free.mjs  5866 B
+│   ├── test-math.mjs  2396 B
+│   ├── test-personal.mjs  2502 B
+│   ├── test-theme.mjs  1521 B
+│   ├── test-ui.mjs  3662 B
+│   ├── test-voice.mjs  2402 B
+│   └── test.mjs  8133 B
+├── src/
+│   ├── app.js  25613 B
+│   ├── favicon.png  1463 B
+│   ├── i18n.js  21533 B
+│   ├── icon-192.png  10873 B
+│   ├── icon-512.png  14065 B
+│   ├── index.html  16071 B
+│   ├── manifest.webmanifest  383 B
+│   ├── math/
+│   │   ├── LICENSE  1107 B
+│   │   ├── fonts/
+│   │   │   ├── KaTeX_AMS-Regular.woff2  28076 B
+│   │   │   ├── KaTeX_Caligraphic-Bold.woff2  6912 B
+│   │   │   ├── KaTeX_Caligraphic-Regular.woff2  6908 B
+│   │   │   ├── KaTeX_Fraktur-Bold.woff2  11348 B
+│   │   │   ├── KaTeX_Fraktur-Regular.woff2  11316 B
+│   │   │   ├── KaTeX_Main-Bold.woff2  25324 B
+│   │   │   ├── KaTeX_Main-BoldItalic.woff2  16780 B
+│   │   │   ├── KaTeX_Main-Italic.woff2  16988 B
+│   │   │   ├── KaTeX_Main-Regular.woff2  26272 B
+│   │   │   ├── KaTeX_Math-BoldItalic.woff2  16400 B
+│   │   │   ├── KaTeX_Math-Italic.woff2  16440 B
+│   │   │   ├── KaTeX_SansSerif-Bold.woff2  12216 B
+│   │   │   ├── KaTeX_SansSerif-Italic.woff2  12028 B
+│   │   │   ├── KaTeX_SansSerif-Regular.woff2  10344 B
+│   │   │   ├── KaTeX_Script-Regular.woff2  9644 B
+│   │   │   ├── KaTeX_Size1-Regular.woff2  5468 B
+│   │   │   ├── KaTeX_Size2-Regular.woff2  5208 B
+│   │   │   ├── KaTeX_Size3-Regular.woff2  3624 B
+│   │   │   ├── KaTeX_Size4-Regular.woff2  4928 B
+│   │   │   └── KaTeX_Typewriter-Regular.woff2  13568 B
+│   │   ├── format.js  3005 B
+│   │   ├── katex.min.css  21218 B
+│   │   └── katex.min.js  276701 B
+│   ├── package.json  35 B
+│   ├── productivity.css  5356 B
+│   ├── productivity.js  23483 B
+│   ├── style.css  14307 B
+│   ├── sw.js  721 B
+│   ├── theme.js  982 B
+│   ├── voice-model.js  11251 B
+│   ├── voice.js  32675 B
+│   └── worker.mjs  20935 B
+└── wrangler.toml.example  604 B

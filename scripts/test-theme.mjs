@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const storage=new Map(),media={matches:false,addEventListener(_name,fn){this.change=fn}};
+const root={dataset:{},style:{}},meta={};
+const context=vm.createContext({window:{matchMedia:()=>media},document:{documentElement:root,querySelector:()=>meta},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}});
+vm.runInContext(fs.readFileSync('src/theme.js','utf8')+'\nglobalThis.theme=OKSTheme;',context);
+const theme=context.theme;
+assert.equal(root.dataset.theme,'light');
+media.matches=true;media.change();assert.equal(root.dataset.theme,'dark');
+theme.set('light');assert.equal(root.dataset.theme,'light');media.matches=false;media.change();assert.equal(root.dataset.theme,'light');
+theme.preview('dark');assert.equal(root.dataset.theme,'dark');assert.equal(storage.get('oks.appearance'),'light');
+theme.set('system');assert.equal(root.dataset.theme,'light');media.matches=true;media.change();assert.equal(root.dataset.theme,'dark');
+const html=fs.readFileSync('src/index.html','utf8');const external=Array.from(html.matchAll(/<a\b[^>]*href="https:\/\/[^"]+"[^>]*>/g),m=>m[0]);
+assert.ok(external.length>=4);assert.ok(external.every(a=>a.includes('target="_blank"')&&a.includes('rel="noopener noreferrer"')));
+assert.ok(html.includes('href="/favicon.png"'));
+console.log('PASS: automatic theme follows device, manual override, preview without persistence, system restoration, external tab safety, favicon.');

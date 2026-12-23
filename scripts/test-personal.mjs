@@ -1,0 +1,41 @@
+import worker from '../dist/server/index.js';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import fs from 'node:fs';
+const db=new DatabaseSync(':memory:');
+db.exec(fs.readFileSync('drizzle/0006_voice_limits.sql','utf8'));
+const DB={prepare:sql=>({bind:(...args)=>({first:()=>db.prepare(sql).get(...args)})})};
+const requests=[];
+let status=200;
+globalThis.fetch=async(url,options)=>{
+ assert.equal(new URL(url).hostname,'generativelanguage.googleapis.com');
+ requests.push(options.headers['x-goog-api-key']);
+ return Response.json({candidates:[{content:{parts:[{text:'ok'}]}}]},{status});
+};
+const key='mock-personal-12345';
+async function call(path,body={},user='one'){
+ const response=await worker.fetch(new Request('https://test.example/api/'+path,{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-id':user},body:JSON.stringify({message:'hello',...body})}),{DB,GEMINI_API_KEY:'mock-site'});
+ assert.ok(!(await response.text()).includes('mock-'));return response.status;
+}
+assert.equal(await call('ask-personal'),400);
+assert.equal(await call('ask-personal',{personalKey:key},''),401);
+assert.equal(await call('ask',{personalKey:key}),400);
+assert.equal(await call('ask-personal',{personalKey:key}),200);
+for(status of [403,429,503])assert.equal(await call('ask-personal',{personalKey:key}),status);
+status=200;
+assert.equal(await call('ask-personal',{personalKey:key+'2'},'two'),200);
+assert.deepEqual(requests,[key,key,key,key,key,key+'2']);
+assert.equal(await call('ask'),200);assert.equal(requests.at(-1),'mock-site');
+console.log('PASS: separate keys, quota, auth, provider retry and no crossover');
+for(const path of ['snapshot','room','erase'])assert.equal(await call(path),404);
+assert.equal(await call('ask',{file:'data'}),400);
+assert.equal(await call('ask',{study:true}),400);
+const realNow=Date.now;Date.now=()=>120000;
+for(let n=0;n<12;n++)assert.equal(await call('ask',{},'limited'),200);
+assert.equal(await call('ask',{},'limited'),429);
+assert.equal(await call('ask',{},'different'),200);
+Date.now=()=>180000;
+assert.equal(await call('ask',{},'limited'),200);
+Date.now=realNow;
+assert.equal((await worker.fetch(new Request('https://test.example/api/create',{method:'POST',headers:{'sec-fetch-site':'cross-site','oai-authenticated-user-id':'one','content-type':'application/json'},body:'{}'}),{DB})).status,403);
+console.log('PASS retired endpoints, file rejection, cross-site requests, account limits and reset');
